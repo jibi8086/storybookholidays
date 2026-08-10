@@ -8,7 +8,8 @@ function Header(props) {
   const location = useLocation();
   const { content, region, regions, setRegion } = useRegionContent();
   const { t, tp } = useI18n();
-  const tagline = (content.header && content.header.tagline) || 'Curated Kerala journeys with soul';
+  const tagline =
+    (content.header && content.header.tagline) || t('landing.brandTagline');
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [isRegionMenuOpen, setIsRegionMenuOpen] = React.useState(false);
   const regionMenuRef = React.useRef(null);

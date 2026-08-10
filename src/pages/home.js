@@ -42,89 +42,17 @@ const marketLinkDefs = [
   { path: '/kerala-packages-for-nri', key: 'nri' },
 ];
 
-const destinationHighlights = [
-  {
-    title: 'Munnar',
-    subtitle: 'Tea gardens and cloud-kissed viewpoints',
-    description:
-      'Wake up to rolling plantations, cool mountain air, and slow scenic drives through Kerala’s most iconic hill escape.',
-    image: '/assets/images/slide7.jpg',
-    highlights: ['Tea estates', 'Waterfalls', 'Romantic stays'],
-  },
-  {
-    title: 'Alleppey',
-    subtitle: 'Backwater cruises with golden sunsets',
-    description:
-      'Glide past village canals, coconut groves, and lakeside life on curated houseboat experiences built for pure calm.',
-    image: '/assets/images/slide-kumarakam.jpg',
-    highlights: ['Houseboats', 'Village trails', 'Sunset decks'],
-  },
-  {
-    title: 'Kovalam',
-    subtitle: 'Beach days with wellness and culture',
-    description:
-      'Blend sea breezes, Ayurvedic indulgence, and easy coastal evenings in one of Kerala’s most loved shoreline escapes.',
-    image: '/assets/images/slide4.jpg',
-    highlights: ['Beach resorts', 'Ayurveda', 'Ocean views'],
-  },
+const destinationHighlightDefs = [
+  { key: 'munnar', image: '/assets/images/slide7.jpg' },
+  { key: 'alleppey', image: '/assets/images/slide-kumarakam.jpg' },
+  { key: 'kovalam', image: '/assets/images/slide4.jpg' },
 ];
 
-const localInsightTitle = {
-  Kerala: 'Kerala through stories, food, and culture',
-  India: 'India through stories, food, and culture',
-  World: 'The world through stories, food, and culture',
-};
-
-const buildExperienceThemes = (region) => [
-  {
-    label: 'Slow Luxury',
-    title: 'Thoughtful journeys with space to breathe',
-    description:
-      'We balance signature sights with quiet moments so your holiday feels restorative, not rushed.',
-  },
-  {
-    label: 'Local Insight',
-    title: localInsightTitle[region] || localInsightTitle.Kerala,
-    description:
-      'From village life to living traditions, each route is shaped with local knowledge that adds depth to every stop.',
-  },
-  {
-    label: 'Seamless Support',
-    title: 'Everything arranged before you arrive',
-    description:
-      'Accommodation, transport, and activity planning come together in one coordinated experience from start to finish.',
-  },
-];
-
-const testimonials = [
-  {
-    image: '/assets/images/anand.jpeg',
-    quote:
-      'They delivered the service word by word as they told me. I will definitely travel with Story Book Holidays again.',
-    name: 'Anand',
-    role: 'Family Traveler',
-  },
-  {
-    image: '/assets/images/testimonial1.jpeg',
-    quote:
-      'The hotel selection was excellent and the vehicle was maintained beautifully. Our family trip felt easy and memorable throughout.',
-    name: 'Eraz',
-    role: 'Holiday Traveler',
-  },
-  {
-    image: '/assets/images/gregory.jpeg',
-    quote:
-      'The whole trip turned out to be a pleasant experience and quite economical. The accommodation choices were especially impressive.',
-    name: 'Gregory Vian',
-    role: 'Traveler from Australia',
-  },
-  {
-    image: '/assets/images/vinay.jpeg',
-    quote:
-      'We enjoyed our tour in Kerala with Story Book Holidays, especially the coordination and support in every city.',
-    name: 'Vinay A Singh',
-    role: 'Group Traveler',
-  },
+const testimonialImages = [
+  '/assets/images/anand.jpeg',
+  '/assets/images/testimonial1.jpeg',
+  '/assets/images/gregory.jpeg',
+  '/assets/images/vinay.jpeg',
 ];
 
 const normalizeSlide = (slide) => ({
@@ -143,6 +71,48 @@ function Home({ region: regionFromRoute }) {
     href: tp(item.path),
     label: t(`marketLabels.${item.key}`),
   }));
+  const destinationHighlights = destinationHighlightDefs.map((item) => {
+    const copy = t(`home.destinations.${item.key}`) || {};
+    return {
+      title: copy.title || item.key,
+      subtitle: copy.subtitle || '',
+      description: copy.description || '',
+      highlights: Array.isArray(copy.highlights) ? copy.highlights : [],
+      image: item.image,
+    };
+  });
+  const localInsightTitleKey = {
+    Kerala: 'home.experiences.localInsight.titleKerala',
+    India: 'home.experiences.localInsight.titleIndia',
+    World: 'home.experiences.localInsight.titleWorld',
+  };
+  const experienceThemes = [
+    {
+      label: t('home.experiences.slowLuxury.label'),
+      title: t('home.experiences.slowLuxury.title'),
+      description: t('home.experiences.slowLuxury.description'),
+    },
+    {
+      label: t('home.experiences.localInsight.label'),
+      title: t(
+        localInsightTitleKey[regionFromRoute || activeRegion] ||
+          'home.experiences.localInsight.titleKerala'
+      ),
+      description: t('home.experiences.localInsight.description'),
+    },
+    {
+      label: t('home.experiences.seamless.label'),
+      title: t('home.experiences.seamless.title'),
+      description: t('home.experiences.seamless.description'),
+    },
+  ];
+  const translatedTestimonials = t('home.testimonials') || [];
+  const testimonials = (Array.isArray(translatedTestimonials) ? translatedTestimonials : []).map(
+    (item, index) => ({
+      ...item,
+      image: testimonialImages[index] || testimonialImages[0],
+    })
+  );
 
   React.useEffect(() => {
     if (regionFromRoute && regionFromRoute !== activeRegion) {
@@ -152,11 +122,8 @@ function Home({ region: regionFromRoute }) {
 
   const region = regionFromRoute || activeRegion;
 
-  const regionDestinationHeading = {
-    Kerala: 'Iconic Kerala destinations to anchor your trip.',
-    India: 'Signature destinations across India to shape your journey.',
-    World: 'International escapes that travelers come back to.',
-  }[region] || 'Destinations curated around your travel mood.';
+  const regionDestinationHeading =
+    t(`home.destinationHeading.${region}`) || t('home.destinationHeading.default');
   const heroFromContent = content.hero || {};
   const slides = (heroFromContent.slides || []).map(normalizeSlide);
   const heroEyebrow = heroFromContent.eyebrow || '';
@@ -369,7 +336,7 @@ function Home({ region: regionFromRoute }) {
                     style={{ backgroundImage: `url('${currentHeroSlide.image}')` }}
                   />
                   <div className="spotlight-content">
-                    <span className="spotlight-label">Featured escape</span>
+                    <span className="spotlight-label">{t('home.featuredEscape')}</span>
                     <h2>{currentHeroSlide.title}</h2>
                     <p>{currentHeroSlide.description}</p>
                     <div className="spotlight-meta">
@@ -381,13 +348,11 @@ function Home({ region: regionFromRoute }) {
                 </article>
 
                 <aside className="hero-planner-card">
-                  <p className="planner-eyebrow">Now showing</p>
+                  <p className="planner-eyebrow">{t('home.nowShowing')}</p>
                   <h3 className="planner-slide-title">{currentHeroSlide.subtitle}</h3>
                   <p className="planner-copy">{currentHeroSlide.description}</p>
-                  <p className="planner-eyebrow">Why travelers choose Story Book Holidays</p>
-                  <h4 className="planner-heading">
-                    Warm planning, clear coordination, unforgettable routes.
-                  </h4>
+                  <p className="planner-eyebrow">{t('home.whyTravelers')}</p>
+                  <h4 className="planner-heading">{t('home.plannerHeading')}</h4>
                   <ul className="planner-list">
                     {planningPointsFromContext.map((point) => (
                       <li key={point}>{point}</li>
@@ -412,7 +377,7 @@ function Home({ region: regionFromRoute }) {
           <div className="container">
             <div className="section-heading">
               <div>
-                <p className="section-kicker">Destination highlights</p>
+                <p className="section-kicker">{t('home.destinationKicker')}</p>
                 <h2 className="section-title">{regionDestinationHeading}</h2>
               </div>
               <a href={tp('/destinations')} className="section-link">
@@ -480,8 +445,8 @@ function Home({ region: regionFromRoute }) {
           <div className="container">
             <div className="section-heading">
               <div>
-                <p className="section-kicker">Best-selling itineraries</p>
-                <h2 className="section-title">Holiday packages designed to feel effortless.</h2>
+                <p className="section-kicker">{t('home.packagesKicker')}</p>
+                <h2 className="section-title">{t('home.packagesTitle')}</h2>
               </div>
               <a href={tp('/packages')} className="section-link">
                 {t('common.browseAllPackages')}
@@ -559,13 +524,13 @@ function Home({ region: regionFromRoute }) {
           <div className="container">
             <div className="section-heading compact">
               <div>
-                <p className="section-kicker">Designed around your travel style</p>
-                <h2 className="section-title">A more attractive trip starts with better pacing.</h2>
+                <p className="section-kicker">{t('home.experienceKicker')}</p>
+                <h2 className="section-title">{t('home.experienceTitle')}</h2>
               </div>
             </div>
 
             <div className="experience-grid">
-              {buildExperienceThemes(region).map((theme) => (
+              {experienceThemes.map((theme) => (
                 <article className="experience-card" key={theme.title}>
                   <span className="experience-label">{theme.label}</span>
                   <h3>{theme.title}</h3>
@@ -580,8 +545,8 @@ function Home({ region: regionFromRoute }) {
           <div className="container">
             <div className="section-heading compact">
               <div>
-                <p className="section-kicker">Traveler reviews</p>
-                <h2 className="section-title">Guests remember the smoothness as much as the scenery.</h2>
+                <p className="section-kicker">{t('home.testimonialsKicker')}</p>
+                <h2 className="section-title">{t('home.testimonialsTitle')}</h2>
               </div>
             </div>
 

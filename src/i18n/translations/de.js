@@ -51,6 +51,101 @@ const de = {
       'Vom Himalaya zu Erbestädten und Küsten — sorgfältig geplante Indien-Reisen.',
     worldDesc:
       'Ausgewählte internationale Reisen — von Inseln bis Kulturmetropolen, um Sie herum gestaltet.',
+    brandTagline: 'Kuratierte Reisen mit Seele',
+    rightsReserved: 'Alle Rechte vorbehalten.',
+    regionKerala: 'Kerala',
+    regionIndia: 'Indien',
+    regionWorld: 'Welt',
+  },
+  home: {
+    featuredEscape: 'Highlight der Reise',
+    nowShowing: 'Jetzt im Fokus',
+    whyTravelers: 'Warum Reisende Story Book Holidays wählen',
+    plannerHeading: 'Warme Planung, klare Koordination, unvergessliche Routen.',
+    destinationKicker: 'Destination Highlights',
+    destinationHeading: {
+      Kerala: 'Ikonische Kerala-Destinationen als Anker Ihrer Reise.',
+      India: 'Signatur-Destinationen in Indien für Ihre Route.',
+      World: 'Internationale Escape-Ziele, zu denen man zurückkehrt.',
+      default: 'Destinationen passend zu Ihrer Reiselust.',
+    },
+    packagesKicker: 'Beliebteste Reiserouten',
+    packagesTitle: 'Urlaubspakete, die sich mühelos anfühlen.',
+    experienceKicker: 'Auf Ihren Reisestil abgestimmt',
+    experienceTitle: 'Eine schönere Reise beginnt mit besserem Tempo.',
+    testimonialsKicker: 'Stimmen unserer Gäste',
+    testimonialsTitle: 'Gäste erinnern sich an die Leichtigkeit ebenso wie an die Landschaft.',
+    destinations: {
+      munnar: {
+        title: 'Munnar',
+        subtitle: 'Teeplantagen und wolkennahe Aussichten',
+        description:
+          'Erwachen Sie zwischen Teeplantagen, kühler Bergluft und ruhigen Panoramafahrten durch Keralas bekannteste Hügelwelt.',
+        highlights: ['Teeplantagen', 'Wasserfälle', 'Romantische Aufenthalte'],
+      },
+      alleppey: {
+        title: 'Alleppey',
+        subtitle: 'Backwater-Fahrten mit goldenen Sonnenuntergängen',
+        description:
+          'Gleiten Sie an Dorfkanälen, Kokoshainen und Seenleben vorbei — in kuratierten Houseboat-Erlebnissen für pure Ruhe.',
+        highlights: ['Houseboats', 'Dorfpfade', 'Sunset-Decks'],
+      },
+      kovalam: {
+        title: 'Kovalam',
+        subtitle: 'Strandtage mit Wellness und Kultur',
+        description:
+          'Verbinden Sie Meeresbrise, Ayurveda und entspannte Küstenabende an einer der beliebtesten Strände Keralas.',
+        highlights: ['Strandresorts', 'Ayurveda', 'Ozeanblicke'],
+      },
+    },
+    experiences: {
+      slowLuxury: {
+        label: 'Slow Luxury',
+        title: 'Durchdachte Reisen mit Raum zum Atmen',
+        description:
+          'Wir verbinden Highlights mit ruhigen Momenten — erholsam statt gehetzt.',
+      },
+      localInsight: {
+        label: 'Lokaler Einblick',
+        titleKerala: 'Kerala durch Geschichten, Essen und Kultur',
+        titleIndia: 'Indien durch Geschichten, Essen und Kultur',
+        titleWorld: 'Die Welt durch Geschichten, Essen und Kultur',
+        description:
+          'Vom Dorfleben bis zu lebendigen Traditionen — jede Route mit lokalem Wissen gestaltet.',
+      },
+      seamless: {
+        label: 'Nahtlose Betreuung',
+        title: 'Alles organisiert, bevor Sie ankommen',
+        description:
+          'Unterkunft, Transport und Aktivitäten in einem koordinierten Erlebnis von Anfang bis Ende.',
+      },
+    },
+    testimonials: [
+      {
+        quote:
+          'Sie haben den Service Wort für Wort gehalten. Ich reise definitiv wieder mit Story Book Holidays.',
+        name: 'Anand',
+        role: 'Familienreisender',
+      },
+      {
+        quote:
+          'Hervorragende Hotelauswahl und gepflegtes Fahrzeug. Unser Familienurlaub war einfach und unvergesslich.',
+        name: 'Eraz',
+        role: 'Urlaubsreisender',
+      },
+      {
+        quote:
+          'Die ganze Reise war angenehm und recht günstig. Besonders die Unterkünfte haben beeindruckt.',
+        name: 'Gregory Vian',
+        role: 'Reisender aus Australien',
+      },
+      {
+        quote:
+          'Wir haben unsere Kerala-Tour mit Story Book Holidays genossen — besonders die Koordination in jeder Stadt.',
+        name: 'Vinay A Singh',
+        role: 'Gruppenreisender',
+      },
+    ],
   },
   kerala: {
     seoTitle: 'Kerala Rundreisen | Private Touren für Deutschland & Europa',

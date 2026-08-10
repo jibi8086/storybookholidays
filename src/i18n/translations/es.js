@@ -51,6 +51,101 @@ const es = {
       'Desde el Himalaya hasta ciudades patrimonio y costas — viajes por India diseñados con cuidado.',
     worldDesc:
       'Escapadas internacionales seleccionadas — de islas a capitales culturales, diseñadas a tu medida.',
+    brandTagline: 'Viajes cuidados con alma',
+    rightsReserved: 'Todos los derechos reservados.',
+    regionKerala: 'Kerala',
+    regionIndia: 'India',
+    regionWorld: 'Mundo',
+  },
+  home: {
+    featuredEscape: 'Escapada destacada',
+    nowShowing: 'Ahora en pantalla',
+    whyTravelers: 'Por qué los viajeros eligen Story Book Holidays',
+    plannerHeading: 'Planificación cercana, coordinación clara, rutas inolvidables.',
+    destinationKicker: 'Destinos destacados',
+    destinationHeading: {
+      Kerala: 'Destinos icónicos de Kerala para anclar tu viaje.',
+      India: 'Destinos emblemáticos de la India para dar forma a tu recorrido.',
+      World: 'Escapadas internacionales a las que se vuelve.',
+      default: 'Destinos pensados según tu estilo de viaje.',
+    },
+    packagesKicker: 'Itinerarios más vendidos',
+    packagesTitle: 'Paquetes de vacaciones diseñados para sentirse fáciles.',
+    experienceKicker: 'Diseñado según tu forma de viajar',
+    experienceTitle: 'Un viaje más atractivo empieza con mejor ritmo.',
+    testimonialsKicker: 'Opiniones de viajeros',
+    testimonialsTitle: 'Los huéspedes recuerdan la fluidez tanto como el paisaje.',
+    destinations: {
+      munnar: {
+        title: 'Munnar',
+        subtitle: 'Plantaciones de té y miradores entre nubes',
+        description:
+          'Despierta entre plantaciones ondulantes, aire fresco de montaña y rutas panorámicas por las colinas más icónicas de Kerala.',
+        highlights: ['Plantaciones de té', 'Cascadas', 'Estancias románticas'],
+      },
+      alleppey: {
+        title: 'Alleppey',
+        subtitle: 'Paseos por los backwaters con atardeceres dorados',
+        description:
+          'Deslízate entre canales de pueblo, palmeras y vida junto al lago en experiencias de houseboat pensadas para la calma.',
+        highlights: ['Houseboats', 'Senderos de pueblo', 'Terrazas al atardecer'],
+      },
+      kovalam: {
+        title: 'Kovalam',
+        subtitle: 'Días de playa con bienestar y cultura',
+        description:
+          'Combina brisa marina, Ayurveda y noches costeras en una de las escapadas de playa más queridas de Kerala.',
+        highlights: ['Resorts de playa', 'Ayurveda', 'Vistas al océano'],
+      },
+    },
+    experiences: {
+      slowLuxury: {
+        label: 'Lujo lento',
+        title: 'Viajes pensados con espacio para respirar',
+        description:
+          'Equilibramos lugares emblemáticos y momentos tranquilos para que tus vacaciones restauren, no corran.',
+      },
+      localInsight: {
+        label: 'Mirada local',
+        titleKerala: 'Kerala a través de historias, comida y cultura',
+        titleIndia: 'India a través de historias, comida y cultura',
+        titleWorld: 'El mundo a través de historias, comida y cultura',
+        description:
+          'De la vida de pueblo a las tradiciones vivas, cada ruta se moldea con conocimiento local.',
+      },
+      seamless: {
+        label: 'Apoyo impecable',
+        title: 'Todo organizado antes de que llegues',
+        description:
+          'Alojamiento, transporte y actividades en una experiencia coordinada de principio a fin.',
+      },
+    },
+    testimonials: [
+      {
+        quote:
+          'Cumplieron el servicio palabra por palabra. Sin duda volveré a viajar con Story Book Holidays.',
+        name: 'Anand',
+        role: 'Viajero en familia',
+      },
+      {
+        quote:
+          'Excelente selección de hoteles y un vehículo impecable. Nuestro viaje familiar fue fácil e inolvidable.',
+        name: 'Eraz',
+        role: 'Viajero de vacaciones',
+      },
+      {
+        quote:
+          'Todo el viaje fue agradable y bastante económico. Las opciones de alojamiento fueron especialmente buenas.',
+        name: 'Gregory Vian',
+        role: 'Viajero de Australia',
+      },
+      {
+        quote:
+          'Disfrutamos nuestro tour por Kerala con Story Book Holidays, especialmente la coordinación en cada ciudad.',
+        name: 'Vinay A Singh',
+        role: 'Viajero en grupo',
+      },
+    ],
   },
   kerala: {
     seoTitle: 'Paquetes Kerala | Tours privados para España y Latinoamérica',

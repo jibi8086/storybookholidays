@@ -3,6 +3,7 @@ import Seo from '../common/Seo';
 import { setStoredRegion } from '../context/regionStorage';
 import { useI18n } from '../i18n/I18nContext';
 import LanguageSwitcher from '../i18n/LanguageSwitcher';
+import { localizePath } from '../i18n/locales';
 
 const backgroundSlides = [
   '/assets/images/slide-athirappally.jpg',
@@ -12,14 +13,15 @@ const backgroundSlides = [
 ];
 
 function Landing() {
-  const { t, tp } = useI18n();
+  const { t, tp, locale } = useI18n();
   const [activeSlide, setActiveSlide] = React.useState(0);
   const [loadedSlides, setLoadedSlides] = React.useState(() => new Set([0]));
 
   const regions = [
     {
       key: 'kerala',
-      label: 'Kerala',
+      label: t('landing.regionKerala'),
+      storageLabel: 'Kerala',
       tagline: t('landing.keralaTag'),
       description: t('landing.keralaDesc'),
       image: '/assets/images/kerala-card.jpg',
@@ -29,7 +31,8 @@ function Landing() {
     },
     {
       key: 'india',
-      label: 'India',
+      label: t('landing.regionIndia'),
+      storageLabel: 'India',
       tagline: t('landing.indiaTag'),
       description: t('landing.indiaDesc'),
       image: '/assets/images/india-card.jpg',
@@ -39,7 +42,8 @@ function Landing() {
     },
     {
       key: 'world',
-      label: 'World',
+      label: t('landing.regionWorld'),
+      storageLabel: 'World',
       tagline: t('landing.worldTag'),
       description: t('landing.worldDesc'),
       image: '/assets/images/world-card.jpg',
@@ -80,7 +84,7 @@ function Landing() {
       <Seo
         title={t('landing.seoTitle')}
         description={t('landing.seoDescription')}
-        path="/"
+        path={localizePath('/', locale)}
         keywords={t('landing.keywords')}
         jsonLd={{
           '@context': 'https://schema.org',
@@ -131,7 +135,7 @@ function Landing() {
           <img src="/assets/images/logo/logo.png" alt="Story Book Holidays" />
           <div>
             <strong>Story Book Holidays</strong>
-            <span>Curated journeys with soul</span>
+            <span>{t('landing.brandTagline')}</span>
           </div>
         </a>
         <div className="region-landing-header-actions">
@@ -163,7 +167,7 @@ function Landing() {
               style={{ backgroundImage: `url('${region.image}')` }}
               onClick={() => {
                 if (region.available) {
-                  setStoredRegion(region.label);
+                  setStoredRegion(region.storageLabel);
                 }
               }}
             >
@@ -180,7 +184,9 @@ function Landing() {
       </main>
 
       <footer className="region-landing-footer">
-        <small>© {new Date().getFullYear()} Story Book Holidays. All rights reserved.</small>
+        <small>
+          © {new Date().getFullYear()} Story Book Holidays. {t('landing.rightsReserved')}
+        </small>
       </footer>
     </div>
   );

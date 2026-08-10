@@ -2702,7 +2702,8 @@ body.is-rtl .market-hero-content {
   display: flex;
   flex-direction: column;
   color: #ffffff;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .region-landing-bg {
@@ -2751,6 +2752,30 @@ body.is-rtl .market-hero-content {
   padding-top: 28px;
   padding-bottom: 12px;
   gap: 16px;
+  z-index: 30;
+  overflow: visible;
+}
+
+.region-landing-header-actions {
+  position: relative;
+  z-index: 40;
+  overflow: visible;
+}
+
+.region-landing .language-switcher {
+  z-index: 50;
+}
+
+.region-landing .language-switcher-trigger {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0e7c66;
+  border-color: rgba(255, 255, 255, 0.55);
+  pointer-events: auto;
+}
+
+.region-landing .language-switcher-menu {
+  z-index: 60;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 .region-landing-brand {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from './I18nContext';
 import { LOCALES, LOCALE_CODES, localizePath, stripLocaleFromPath } from './locales';
 
@@ -44,15 +44,15 @@ function LanguageSwitcher({ compact = false }) {
         <ul className="language-switcher-menu" role="listbox">
           {LOCALE_CODES.map((code) => (
             <li key={code} role="option" aria-selected={code === locale}>
-              <a
-                href={localizePath(basePath, code)}
+              <Link
+                to={localizePath(basePath || '/', code)}
                 className={`language-switcher-option ${code === locale ? 'is-active' : ''}`}
                 hrefLang={LOCALES[code].hreflang}
                 onClick={() => setOpen(false)}
               >
                 <strong>{LOCALES[code].nativeLabel}</strong>
                 <small>{LOCALES[code].label}</small>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
