@@ -1,0 +1,139 @@
+{
+  "hosting": [
+    {
+      "target": "main",
+      "public": "build",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "source": "/package/www-storybookholidays-com-kerala-tour-package-munnar-thekkady-alleppey-kovalam",
+          "destination": "/package/exotic-kerala",
+          "type": 301
+        },
+        {
+          "source": "/package/www-storybookholidays-com-kerala-honeymoon-package-munnar-thekkady-alleppey",
+          "destination": "/package/kerala-honeymoon",
+          "type": 301
+        },
+        {
+          "source": "/package/www-storybookholidays-com-kerala-tour-package-munnar-alleppey",
+          "destination": "/package/kerala-munnar-alleppey",
+          "type": 301
+        },
+        {
+          "source": "/package/www-storybookholidays-com-wayanad-honeymoon-package",
+          "destination": "/package/wayanad-honeymoon",
+          "type": 301
+        },
+        {
+          "source": "/package/wonderful-kerala-tour-package-munnar-vagamon-alleppey-varkala-kovalam",
+          "destination": "/package/wonderful-kerala",
+          "type": 301
+        },
+        {
+          "source": "/package/www-storybookholidays-com-kerala-tour-package-munnar-thekkady-alleppey",
+          "destination": "/package/best-kerala",
+          "type": 301
+        },
+        {
+          "source": "/package/simple-kerala",
+          "destination": "/package/best-kerala",
+          "type": 301
+        },
+        {
+          "source": "/package/kerala-backwater",
+          "destination": "/package/kerala-munnar-alleppey",
+          "type": 301
+        },
+        {
+          "source": "/package/moemorising-munnar",
+          "destination": "/package/kerala-munnar-alleppey",
+          "type": 301
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/static/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "/assets/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|ico)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        },
+        {
+          "source": "/index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "admin",
+      "public": "admin/dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "/assets/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "/index.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
